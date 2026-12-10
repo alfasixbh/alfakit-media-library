@@ -379,7 +379,7 @@ class SpatieMediaLibraryFileUpload extends FileUpload
 
         try {
             $adder = $record
-                ->addMediaFromDisk($upload->path(), (string) config('alfakit.uploads.temporary_disk', config('filesystems.default')))
+                ->addMediaFromDisk($upload->path(), TemporaryUpload::diskName())
                 ->usingFileName($this->resolveStoredFileName($originalName, $this->getUploadExtension($upload), $upload))
                 ->usingName((string) ($this->evaluate($this->mediaName, $arguments) ?? pathinfo($originalName, PATHINFO_FILENAME)));
 
